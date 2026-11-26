@@ -6,6 +6,8 @@ import 'package:notes/firebase_options.dart';
 import 'package:notes/view/screens/addnotes.dart';
 import 'package:notes/view/screens/editnote.dart';
 import 'package:notes/view/screens/homescreen.dart';
+import 'package:notes/view/screens/loginescreen.dart';
+import 'package:notes/view/screens/notecontent.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,9 +31,11 @@ class MyApp extends StatelessWidget {
       initialBinding: AppBinding(),
       debugShowCheckedModeBanner: false,
       getPages: [
-        GetPage(name: "/", page: () => HomePage()),
+        GetPage(name: "/", page: () => LoginScreen()),
+        GetPage(name: "/homepage", page: () => HomePage()),
         GetPage(name: "/addelement", page: () => AddNotes()),
         GetPage(name: "/editnote", page: () => EditNote()),
+        GetPage(name: "/notecontent", page: () => NoteContent()),
       ],
     );
   }

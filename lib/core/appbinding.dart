@@ -2,6 +2,7 @@ import 'package:get/instance_manager.dart';
 import 'package:notes/controller/addnotesController.dart';
 import 'package:notes/controller/editenotecontroller.dart';
 import 'package:notes/controller/homeController.dart';
+import 'package:notes/controller/logincontroller.dart';
 
 class AppBinding extends Bindings {
   @override
@@ -9,5 +10,6 @@ class AppBinding extends Bindings {
     Get.lazyPut(() => HomeController());
     Get.put(AddNoteController());
     Get.lazyPut(() => EditNoteController(), fenix: true);
+    Get.put(LoginController());
   }
 }

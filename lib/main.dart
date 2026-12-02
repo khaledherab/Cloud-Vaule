@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
@@ -8,6 +9,7 @@ import 'package:notes/view/screens/editnote.dart';
 import 'package:notes/view/screens/homescreen.dart';
 import 'package:notes/view/screens/loginescreen.dart';
 import 'package:notes/view/screens/notecontent.dart';
+import 'package:notes/view/screens/signupscreen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,6 +22,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isLoggedIn = FirebaseAuth.instance.currentUser != null;
     return GetMaterialApp(
       theme: ThemeData(
         appBarTheme: AppBarTheme(
@@ -30,8 +33,10 @@ class MyApp extends StatelessWidget {
       ),
       initialBinding: AppBinding(),
       debugShowCheckedModeBanner: false,
+      initialRoute: isLoggedIn ? "/homepage" : "/login",
       getPages: [
-        GetPage(name: "/", page: () => LoginScreen()),
+        GetPage(name: "/login", page: () => LoginScreen()),
+        GetPage(name: "/signup", page: () => SignUpScreen()),
         GetPage(name: "/homepage", page: () => HomePage()),
         GetPage(name: "/addelement", page: () => AddNotes()),
         GetPage(name: "/editnote", page: () => EditNote()),
